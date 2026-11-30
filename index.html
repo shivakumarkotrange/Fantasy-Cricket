@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <meta name="description" content="Build your fantasy cricket XI and calculate match scores.">
+    <title>Fantasy Cricket | Draft Room</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Fantasy Cricket home">
+        <span class="brand-mark" aria-hidden="true">FC</span>
+        <span>FANTASY<span class="brand-light">CRICKET</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#builder">Squad builder</a>
+        <a class="nav-link" href="#scoreboard">Scoreboard</a>
+      </nav>
+      <span class="season-pill"><span class="live-dot"></span> SEASON MODE</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE DRAFT ROOM</p>
+          <h1>Build your<br><span>dream XI.</span></h1>
+          <p class="hero-description">Pick your perfect mix. Stay inside the budget. Let every run count.</p>
+        </div>
+        <div class="hero-stamp" aria-label="11 players, 1000 point budget">
+          <div class="stamp-ring">
+            <span class="stamp-number">11</span>
+            <span class="stamp-label">PLAYERS</span>
+            <span class="stamp-divider"></span>
+            <span class="stamp-number">1000</span>
+            <span class="stamp-label">POINT BUDGET</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stat-strip" aria-label="Current squad summary">
+        <article class="stat-card">
+          <span class="stat-label">SQUAD STATUS</span>
+          <span class="stat-value" id="stat-squad">0 <small>/ 11</small></span>
+          <span class="stat-foot" id="stat-squad-foot">Players selected</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">AVAILABLE BUDGET</span>
+          <span class="stat-value"><span id="stat-budget">1000</span> <small>PTS</small></span>
+          <span class="stat-foot">1000 point maximum</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">ROLES COVERED</span>
+          <span class="stat-value" id="stat-roles">0 <small>/ 4</small></span>
+          <span class="stat-foot">BAT · BWL · AR · WK</span>
+        </article>
+        <article class="stat-card stat-card-accent">
+          <span class="stat-label">SAVED SQUADS</span>
+          <span class="stat-value" id="stat-saved">0</span>
+          <span class="stat-foot">Stored in this browser</span>
+        </article>
+      </section>
+
+      <section class="section-block" id="builder">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / MAKE YOUR PICKS</p>
+            <h2>Squad builder</h2>
+          </div>
+          <p class="section-note">Tap a player to draft them.<br>Tap your XI to release them.</p>
+        </div>
+
+        <div class="builder-grid">
+          <section class="panel player-panel" aria-labelledby="pool-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">THE PLAYER POOL</span>
+                <h3 id="pool-heading">Available players <span class="count-chip" id="pool-count">15</span></h3>
+              </div>
+              <label class="search-box">
+                <span class="sr-only">Search players</span>
+                <span class="search-icon" aria-hidden="true"></span>
+                <input id="player-search" type="search" placeholder="Search players" autocomplete="off">
+              </label>
+            </div>
+            <div class="filters" role="group" aria-label="Filter by player role">
+              <button class="filter-button active" type="button" data-category="ALL">All players</button>
+              <button class="filter-button" type="button" data-category="BAT">BAT</button>
+              <button class="filter-button" type="button" data-category="BWL">BWL</button>
+              <button class="filter-button" type="button" data-category="AR">AR</button>
+              <button class="filter-button" type="button" data-category="WK">WK</button>
+            </div>
+            <div class="player-list" id="player-list" aria-live="polite">
+              <p class="empty-state">Loading the player pool...</p>
+            </div>
+            <div class="panel-foot"><span class="legend-dot"></span> Player values are used to calculate your 1000 point budget.</div>
+          </section>
+
+          <section class="panel squad-panel" aria-labelledby="squad-heading">
+            <div class="panel-heading squad-heading">
+              <div>
+                <span class="panel-kicker">YOUR LINEUP</span>
+                <h3 id="squad-heading">The starting XI</h3>
+              </div>
+              <span class="draft-badge"><span class="live-dot"></span> LIVE DRAFT</span>
+            </div>
+            <div class="team-name-row">
+              <label for="team-name">SQUAD NAME</label>
+              <input id="team-name" type="text" maxlength="40" placeholder="Name your squad" autocomplete="off">
+              <button class="text-button" type="button" id="new-squad-button">New draft</button>
+            </div>
+            <div class="budget-block">
+              <div class="budget-labels">
+                <span>POINTS USED</span>
+                <strong><span id="points-used">0</span> <small>/ 1000</small></strong>
+              </div>
+              <div class="budget-track" role="progressbar" id="budget-progress" aria-label="Budget used" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0">
+                <span class="budget-fill" id="budget-fill"></span>
+              </div>
+            </div>
+            <div class="role-counts" aria-label="Selected players by role">
+              <span><b class="role-dot role-bat"></b> BAT <strong id="count-BAT">0</strong></span>
+              <span><b class="role-dot role-bwl"></b> BWL <strong id="count-BWL">0</strong></span>
+              <span><b class="role-dot role-ar"></b> AR <strong id="count-AR">0</strong></span>
+              <span><b class="role-dot role-wk"></b> WK <strong id="count-WK">0</strong></span>
+            </div>
+            <div class="selected-list" id="selected-list">
+              <div class="empty-squad">
+                <span class="empty-squad-mark">XI</span>
+                <strong>Your draft starts here</strong>
+                <span>Add players from the pool to build your squad.</span>
+              </div>
+            </div>
+            <div class="squad-actions">
+              <span class="validation-hint" id="validation-hint">Add 11 players and cover every role.</span>
+              <button class="primary-button" type="button" id="save-team-button">
+                Save squad <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section-block scoreboard-section" id="scoreboard">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / SEE WHAT THEY SCORE</p>
+            <h2>Match scoreboard</h2>
+          </div>
+          <p class="section-note">Choose a saved squad and a match<br>to calculate fantasy points.</p>
+        </div>
+        <div class="scoreboard-grid">
+          <section class="panel score-panel" aria-labelledby="score-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">FANTASY POINTS</span>
+                <h3 id="score-heading">Evaluate a match</h3>
+              </div>
+            </div>
+            <div class="score-controls">
+              <label>YOUR SQUAD
+                <select id="score-team-select"></select>
+              </label>
+              <label>MATCH
+                <select id="match-select"></select>
+              </label>
+              <button class="primary-button" type="button" id="calculate-score-button">Calculate score <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="score-result" id="score-result">
+              <div class="score-placeholder">
+                <span class="score-placeholder-mark">0.0</span>
+                <span>Select a saved squad and calculate a match score.</span>
+              </div>
+            </div>
+          </section>
+          <aside class="panel saved-panel" aria-labelledby="saved-heading">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">YOUR COLLECTION</span>
+                <h3 id="saved-heading">Saved squads</h3>
+              </div>
+              <span class="count-chip" id="saved-count">0</span>
+            </div>
+            <div class="saved-list" id="saved-list">
+              <p class="empty-state">Your saved squads will show up here.</p>
+            </div>
+            <p class="storage-note">Squads are saved only in this browser on this device.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">FC</span><span>FANTASY<span class="brand-light">CRICKET</span></span></a>
+      <span>Built for the love of the game.</span>
+      <a href="#top" class="back-top">BACK TO TOP ↑</a>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
