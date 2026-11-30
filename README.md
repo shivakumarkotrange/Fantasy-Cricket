@@ -2,11 +2,11 @@
 
 A complete, submission-ready **Fantasy Cricket** desktop application built using Python 3, PyQt5, and SQLite3 according to the Internshala Final Project PDF specifications.
 
-The repository also includes a browser-based version in `index.html`, with the same player catalog, squad rules, and match scoring. The desktop application remains available through `python main.py`.
+The repository also includes a browser-based version in `web/`, with the same player catalog, squad rules, and match scoring. The desktop application remains available through `python main.py`.
 
 ## Web App (Vercel)
 
-The web version is a static site and does not need a build step or npm dependencies. From the repository root, run `vercel` and follow the prompts, or import the GitHub repository in the Vercel dashboard. Use the repository root as the project root and the **Other** framework preset. Vercel serves `index.html` and `data.json` directly.
+The web version is a static site and does not need a build step or npm dependencies. Run `vercel` from the `web/` directory and follow the prompts, or import the GitHub repository in the Vercel dashboard and set its root directory to `web`. Vercel serves `index.html` and `data.json` directly.
 
 The browser version supports player search and role filters, drafting and saving valid 11-player squads, loading saved squads, and calculating scores for all six sample matches. Saved squads use this browser's local storage; they are not shared across browsers or devices.
 

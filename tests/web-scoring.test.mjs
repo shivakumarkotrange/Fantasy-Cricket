@@ -6,7 +6,7 @@ import {
   calculateBowlingPoints,
   calculateFieldingPoints,
   calculatePlayerScore
-} from "../web-scoring.mjs";
+} from "../web/web-scoring.mjs";
 
 test("batting scoring matches milestone, strike-rate, and boundary rules", () => {
   assert.equal(calculateBattingPoints({ scored: 102, faced: 100, fours: 8, sixes: 2 }), 79);
